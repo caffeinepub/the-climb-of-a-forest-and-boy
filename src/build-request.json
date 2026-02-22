@@ -1,0 +1,124 @@
+{
+  "kind": "build_request",
+  "title": "Convert game to mobile-friendly format with touch controls",
+  "projectName": "Forest Climb",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "text": "Add touch control support for mobile devices with on-screen directional buttons (left, right, jump) that mirror the existing keyboard controls and work with the BoyCharacter component's movement system",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-7"
+        ],
+        "quotes": [
+          "Ise phone game banao"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On-screen touch buttons appear on mobile/touch devices",
+        "Left and right directional buttons control horizontal movement",
+        "Jump button triggers vertical climbing movement",
+        "Touch controls integrate with existing useKeyboardControls hook or similar state management",
+        "Buttons are large enough for child-friendly touch interaction (minimum 60px touch targets)",
+        "Visual feedback when buttons are pressed (highlight/scale animation)"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Optimize the 3D game scene (GameScene, ForestEnvironment, Platform components) for mobile performance by reducing polygon count, simplifying textures, and adjusting render quality based on device capabilities",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-7"
+        ],
+        "quotes": [
+          "Ise phone game banao"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Game maintains 30+ FPS on mid-range mobile devices",
+        "Tree and platform geometry uses optimized mesh complexity",
+        "Textures are appropriately sized for mobile displays",
+        "Shadow rendering is optimized or disabled on lower-end devices",
+        "Canvas performance adapts to device pixel ratio"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Make the game layout responsive for mobile viewports by adjusting UI components (StartScreen, GameHUD, GameOverScreen, WinScreen, ControlsIndicator) to fit smaller screens and portrait orientation",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-7"
+        ],
+        "quotes": [
+          "Ise phone game banao"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All UI screens are readable and usable on mobile viewports (320px minimum width)",
+        "Buttons and interactive elements maintain minimum 44px touch target size",
+        "Text scales appropriately for mobile readability",
+        "Game HUD elements are positioned to avoid overlap with touch controls",
+        "Layout works in both portrait and landscape orientations"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Update the ControlsIndicator component to show touch control hints on mobile devices instead of keyboard indicators",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-7"
+        ],
+        "quotes": [
+          "Ise phone game banao"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Mobile devices display touch-specific control instructions",
+        "Desktop devices continue to show keyboard controls",
+        "Instructions are clear and age-appropriate for children",
+        "Control hints match the actual on-screen button layout"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Ensure the game canvas in GamePage properly scales and maintains aspect ratio on mobile devices with proper touch event handling for the Three.js scene",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-7"
+        ],
+        "quotes": [
+          "Ise phone game banao"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Canvas fills available screen space without overflow",
+        "Touch events on canvas don't interfere with UI controls",
+        "Aspect ratio is maintained across different mobile screen sizes",
+        "No unintended zoom or scroll behavior during gameplay"
+      ]
+    }
+  ],
+  "constraints": [
+    "Preserve existing keyboard controls for desktop users",
+    "Maintain the single-actor backend architecture without changes",
+    "Do not modify immutable frontend paths: useInternetIdentity.ts, useActor.ts, main.tsx, components/ui",
+    "Keep the child-friendly visual design and nature theme consistent"
+  ],
+  "nonGoals": [
+    "Native mobile app development",
+    "App store deployment",
+    "Advanced mobile features like accelerometer or GPS",
+    "Offline functionality",
+    "Push notifications"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

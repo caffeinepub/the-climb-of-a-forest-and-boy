@@ -1,0 +1,121 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-21T16:10:44.317Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 5,
+    "implemented": 5,
+    "items": [
+      {
+        "id": "REQ-10",
+        "summary": "Update the ControlsIndicator component to show touch control hints on mobile devices instead of keyboard indicators",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Game/ControlsIndicator.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Game/ControlsIndicator.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Ensure the game canvas in GamePage properly scales and maintains aspect ratio on mobile devices with proper touch event handling for the Three.js scene",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/GamePage.tsx",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/GamePage.tsx",
+          "frontend/src/index.css"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Add touch control support for mobile devices with on-screen directional buttons (left, right, jump) that mirror the existing keyboard controls and work with the BoyCharacter component's movement system",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useTouchControls.ts",
+          "frontend/src/components/Game/TouchControls.tsx",
+          "frontend/src/pages/GamePage.tsx",
+          "frontend/src/components/Game/BoyCharacter.tsx",
+          "frontend/src/components/Game/GameScene.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useTouchControls.ts",
+          "frontend/src/components/Game/TouchControls.tsx",
+          "frontend/src/pages/GamePage.tsx",
+          "frontend/src/components/Game/BoyCharacter.tsx",
+          "frontend/src/components/Game/GameScene.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Optimize the 3D game scene (GameScene, ForestEnvironment, Platform components) for mobile performance by reducing polygon count, simplifying textures, and adjusting render quality based on device capabilities",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useDeviceCapabilities.ts",
+          "frontend/src/components/Game/ForestEnvironment.tsx",
+          "frontend/src/components/Game/Platform.tsx",
+          "frontend/src/components/Game/GameScene.tsx",
+          "frontend/src/pages/GamePage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useDeviceCapabilities.ts",
+          "frontend/src/components/Game/ForestEnvironment.tsx",
+          "frontend/src/components/Game/Platform.tsx",
+          "frontend/src/components/Game/GameScene.tsx",
+          "frontend/src/pages/GamePage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Make the game layout responsive for mobile viewports by adjusting UI components (StartScreen, GameHUD, GameOverScreen, WinScreen, ControlsIndicator) to fit smaller screens and portrait orientation",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Game/StartScreen.tsx",
+          "frontend/src/components/Game/GameHUD.tsx",
+          "frontend/src/components/Game/GameOverScreen.tsx",
+          "frontend/src/components/Game/WinScreen.tsx",
+          "frontend/src/pages/GamePage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Game/StartScreen.tsx",
+          "frontend/src/components/Game/GameHUD.tsx",
+          "frontend/src/components/Game/GameOverScreen.tsx",
+          "frontend/src/components/Game/WinScreen.tsx",
+          "frontend/src/pages/GamePage.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/components/Game/BoyCharacter.tsx",
+    "frontend/src/components/Game/ControlsIndicator.tsx",
+    "frontend/src/components/Game/ForestEnvironment.tsx",
+    "frontend/src/components/Game/GameHUD.tsx",
+    "frontend/src/components/Game/GameOverScreen.tsx",
+    "frontend/src/components/Game/GameScene.tsx",
+    "frontend/src/components/Game/Platform.tsx",
+    "frontend/src/components/Game/StartScreen.tsx",
+    "frontend/src/components/Game/TouchControls.tsx",
+    "frontend/src/components/Game/WinScreen.tsx",
+    "frontend/src/hooks/useDeviceCapabilities.ts",
+    "frontend/src/hooks/useTouchControls.ts",
+    "frontend/src/index.css",
+    "frontend/src/pages/GamePage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

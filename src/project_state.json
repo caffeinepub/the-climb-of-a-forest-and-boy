@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "A mobile children's adventure game called 'The Climb of a Forest and Boy' where a boy climbs through a forest",
+  "architectural_notes": [
+    "Children's game requiring age-appropriate content and difficulty",
+    "Core gameplay mechanic: climbing through forest environment",
+    "Main character: boy protagonist",
+    "Mobile-first design with touch controls required"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-3d-climbing-game-environment-using-three-js-where-a-boy-character-climbs-through-a-forest-setting-with-trees-platforms-and-vertical-progression",
+      "title": "Create a 3D climbing game environment using Three.js where a boy character climbs through a forest setting with trees, platforms, and vertical progression",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-child-friendly-controls-for-climbing-movement-using-keyboard-input-arrow-keys-or-wasd-with-smooth-easy-to-understand-character-movement",
+      "title": "Implement child-friendly controls for climbing movement using keyboard input (arrow keys or WASD) with smooth, easy-to-understand character movement",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-game-mechanics-including-collision-detection-with-platforms-a-scoring-system-based-on-climbing-height-and-win-condition-when-reaching-the-top-of-the-forest",
+      "title": "Add game mechanics including collision detection with platforms, a scoring system based on climbing height, and win condition when reaching the top of the forest",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-colorful-playful-ui-with-large-readable-text-and-buttons-suitable-for-children-including-start-screen-game-over-screen-and-in-game-hud-showing-score-and-progress",
+      "title": "Design a colorful, playful UI with large, readable text and buttons suitable for children, including start screen, game over screen, and in-game HUD showing score and progress",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-vibrant-nature-themed-visual-design-with-bright-greens-for-forest-elements-warm-earth-tones-for-platforms-and-cheerful-sky-colors-using-consistent-rounded-shapes-and-friendly-aesthetics-throughout-the-game-interface",
+      "title": "Apply a vibrant, nature-themed visual design with bright greens for forest elements, warm earth tones for platforms, and cheerful sky colors, using consistent rounded shapes and friendly aesthetics throughout the game interface",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-touch-control-support-for-mobile-devices-with-on-screen-directional-buttons-left-right-jump-that-mirror-the-existing-keyboard-controls-and-work-with-the-boycharacter-component-s-movement-system",
+      "title": "Add touch control support for mobile devices with on-screen directional buttons (left, right, jump) that mirror the existing keyboard controls and work with the BoyCharacter component's movement system",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-optimize-the-3d-game-scene-gamescene-forestenvironment-platform-components-for-mobile-performance-by-reducing-polygon-count-simplifying-textures-and-adjusting-render-quality-based-on-device-capabilities",
+      "title": "Optimize the 3D game scene (GameScene, ForestEnvironment, Platform components) for mobile performance by reducing polygon count, simplifying textures, and adjusting render quality based on device capabilities",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-the-game-layout-responsive-for-mobile-viewports-by-adjusting-ui-components-startscreen-gamehud-gameoverscreen-winscreen-controlsindicator-to-fit-smaller-screens-and-portrait-orientation",
+      "title": "Make the game layout responsive for mobile viewports by adjusting UI components (StartScreen, GameHUD, GameOverScreen, WinScreen, ControlsIndicator) to fit smaller screens and portrait orientation",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-controlsindicator-component-to-show-touch-control-hints-on-mobile-devices-instead-of-keyboard-indicators",
+      "title": "Update the ControlsIndicator component to show touch control hints on mobile devices instead of keyboard indicators",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-game-canvas-in-gamepage-properly-scales-and-maintains-aspect-ratio-on-mobile-devices-with-proper-touch-event-handling-for-the-three-js-scene",
+      "title": "Ensure the game canvas in GamePage properly scales and maintains aspect ratio on mobile devices with proper touch event handling for the Three.js scene",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create children's adventure game with climbing gameplay",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Design kid-friendly visuals and engaging graphics",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Store and retrieve high scores in the backend, allowing players to see their best climbing heights across game sessions",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Convert game to mobile-friendly format with touch controls",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "2d",
+  "projectName": "The Climb of a Forest and Boy",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

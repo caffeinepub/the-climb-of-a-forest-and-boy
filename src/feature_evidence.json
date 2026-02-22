@@ -1,0 +1,108 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-touch-control-support-for-mobile-devices-with-on-screen-directional-buttons-left-right-jump-that-mirror-the-existing-keyboard-controls-and-work-with-the-boycharacter-component-s-movement-system",
+      "featureTitle": "Add touch control support for mobile devices with on-screen directional buttons (left, right, jump) that mirror the existing keyboard controls and work with the BoyCharacter component's movement system",
+      "files": [
+        "frontend/src/components/Game/BoyCharacter.tsx",
+        "frontend/src/components/Game/GameScene.tsx",
+        "frontend/src/components/Game/TouchControls.tsx",
+        "frontend/src/hooks/useTouchControls.ts",
+        "frontend/src/pages/GamePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-optimize-the-3d-game-scene-gamescene-forestenvironment-platform-components-for-mobile-performance-by-reducing-polygon-count-simplifying-textures-and-adjusting-render-quality-based-on-device-capabilities",
+      "featureTitle": "Optimize the 3D game scene (GameScene, ForestEnvironment, Platform components) for mobile performance by reducing polygon count, simplifying textures, and adjusting render quality based on device capabilities",
+      "files": [
+        "frontend/src/components/Game/ForestEnvironment.tsx",
+        "frontend/src/components/Game/GameScene.tsx",
+        "frontend/src/components/Game/Platform.tsx",
+        "frontend/src/hooks/useDeviceCapabilities.ts",
+        "frontend/src/pages/GamePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-make-the-game-layout-responsive-for-mobile-viewports-by-adjusting-ui-components-startscreen-gamehud-gameoverscreen-winscreen-controlsindicator-to-fit-smaller-screens-and-portrait-orientation",
+      "featureTitle": "Make the game layout responsive for mobile viewports by adjusting UI components (StartScreen, GameHUD, GameOverScreen, WinScreen, ControlsIndicator) to fit smaller screens and portrait orientation",
+      "files": [
+        "frontend/src/components/Game/GameHUD.tsx",
+        "frontend/src/components/Game/GameOverScreen.tsx",
+        "frontend/src/components/Game/StartScreen.tsx",
+        "frontend/src/components/Game/WinScreen.tsx",
+        "frontend/src/pages/GamePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-controlsindicator-component-to-show-touch-control-hints-on-mobile-devices-instead-of-keyboard-indicators",
+      "featureTitle": "Update the ControlsIndicator component to show touch control hints on mobile devices instead of keyboard indicators",
+      "files": [
+        "frontend/src/components/Game/ControlsIndicator.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-the-game-canvas-in-gamepage-properly-scales-and-maintains-aspect-ratio-on-mobile-devices-with-proper-touch-event-handling-for-the-three-js-scene",
+      "featureTitle": "Ensure the game canvas in GamePage properly scales and maintains aspect ratio on mobile devices with proper touch event handling for the Three.js scene",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/src/pages/GamePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

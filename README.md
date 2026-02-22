@@ -1,2 +1,3 @@
-# the-climb-of-a-forest-and-boy
-Exported from Caffeine project: The Climb of a Forest and Boy
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

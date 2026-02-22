@@ -1,0 +1,161 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Convert game to mobile-friendly format with touch controls",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "summary": "Add touch control support for mobile devices with on-screen directional buttons",
+      "acceptanceCriteria": [
+        "On-screen touch buttons appear on mobile/touch devices",
+        "Left and right directional buttons control horizontal movement",
+        "Jump button triggers vertical climbing movement",
+        "Touch controls integrate with existing useKeyboardControls hook or similar state management",
+        "Buttons are large enough for child-friendly touch interaction (minimum 60px touch targets)",
+        "Visual feedback when buttons are pressed (highlight/scale animation)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useTouchControls.ts",
+          "operation": "create",
+          "description": "Create a custom hook that manages touch control state (left, right, jump) similar to useKeyboardControls, exposing the same interface for movement state so it can be used interchangeably with keyboard controls in BoyCharacter"
+        },
+        {
+          "path": "frontend/src/components/Game/TouchControls.tsx",
+          "operation": "create",
+          "description": "Create an on-screen touch control component with three large buttons (left arrow, right arrow, jump) that appear only on touch-enabled devices, provide visual feedback on press/release with scale/highlight animations, and integrate with useTouchControls hook to update movement state"
+        },
+        {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "operation": "modify",
+          "description": "Import and render the TouchControls component within the game UI layer, position it above the canvas but below other UI screens, and ensure it's only visible during active gameplay state"
+        },
+        {
+          "path": "frontend/src/components/Game/BoyCharacter.tsx",
+          "operation": "modify",
+          "description": "Accept both keyboard and touch control states as props, merge the control inputs so movement responds to either keyboard or touch, ensuring the existing physics and collision detection work seamlessly with touch input"
+        },
+        {
+          "path": "frontend/src/components/Game/GameScene.tsx",
+          "operation": "modify",
+          "description": "Pass both keyboard and touch control states to the BoyCharacter component so it can respond to either input method"
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Optimize the 3D game scene for mobile performance",
+      "acceptanceCriteria": [
+        "Game maintains 30+ FPS on mid-range mobile devices",
+        "Tree and platform geometry uses optimized mesh complexity",
+        "Textures are appropriately sized for mobile displays",
+        "Shadow rendering is optimized or disabled on lower-end devices",
+        "Canvas performance adapts to device pixel ratio"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useDeviceCapabilities.ts",
+          "operation": "create",
+          "description": "Create a hook that detects device capabilities (mobile vs desktop, GPU tier, screen size) and returns optimization settings like whether to enable shadows, appropriate pixel ratio limits, and mesh detail levels"
+        },
+        {
+          "path": "frontend/src/components/Game/ForestEnvironment.tsx",
+          "operation": "modify",
+          "description": "Accept device capability settings as props and reduce tree geometry complexity on mobile devices by using lower-polygon trunk cylinders and simplified foliage spheres, reduce the number of trees rendered, and conditionally disable or simplify shadows based on device tier"
+        },
+        {
+          "path": "frontend/src/components/Game/Platform.tsx",
+          "operation": "modify",
+          "description": "Accept device capability settings and reduce platform geometry detail on mobile by using simpler box geometry, optimize texture loading with appropriate sizes for mobile screens, and conditionally disable shadow casting on lower-end devices"
+        },
+        {
+          "path": "frontend/src/components/Game/GameScene.tsx",
+          "operation": "modify",
+          "description": "Use the useDeviceCapabilities hook to get optimization settings, pass these settings to ForestEnvironment and Platform components, limit canvas pixel ratio on mobile devices to improve performance, and adjust shadow map size or disable shadows entirely based on device capabilities"
+        },
+        {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "operation": "modify",
+          "description": "Configure the Canvas component's performance settings for mobile by setting appropriate pixel ratio limits, enabling performance mode flags, and ensuring the canvas doesn't exceed device capabilities"
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Make the game layout responsive for mobile viewports",
+      "acceptanceCriteria": [
+        "All UI screens are readable and usable on mobile viewports (320px minimum width)",
+        "Buttons and interactive elements maintain minimum 44px touch target size",
+        "Text scales appropriately for mobile readability",
+        "Game HUD elements are positioned to avoid overlap with touch controls",
+        "Layout works in both portrait and landscape orientations"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Game/StartScreen.tsx",
+          "operation": "modify",
+          "description": "Add responsive Tailwind classes to ensure the start screen works on mobile viewports (min-w-[320px]), increase button sizes to meet 44px minimum touch targets, scale text appropriately using responsive typography classes, and adjust layout for portrait orientation with proper spacing"
+        },
+        {
+          "path": "frontend/src/components/Game/GameHUD.tsx",
+          "operation": "modify",
+          "description": "Reposition HUD elements using responsive classes to avoid overlap with touch controls at the bottom of the screen, ensure score display and progress bar are readable on small screens with appropriate text sizes, and adjust layout for both portrait and landscape orientations"
+        },
+        {
+          "path": "frontend/src/components/Game/GameOverScreen.tsx",
+          "operation": "modify",
+          "description": "Make the game over modal responsive for mobile with proper padding and scaling, ensure buttons meet 44px touch target minimum, scale text for mobile readability, and ensure the modal fits within small viewports without scrolling"
+        },
+        {
+          "path": "frontend/src/components/Game/WinScreen.tsx",
+          "operation": "modify",
+          "description": "Make the win screen modal responsive for mobile viewports, increase button touch targets to 44px minimum, scale celebration text appropriately, and ensure all content fits within 320px minimum width without overflow"
+        },
+        {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "operation": "modify",
+          "description": "Add responsive container classes to ensure the game page layout adapts to mobile viewports, manage spacing to accommodate both the canvas and touch controls, and ensure proper stacking order of UI layers (canvas, touch controls, game screens) for both portrait and landscape orientations"
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Update ControlsIndicator to show touch control hints on mobile devices",
+      "acceptanceCriteria": [
+        "Mobile devices display touch-specific control instructions",
+        "Desktop devices continue to show keyboard controls",
+        "Instructions are clear and age-appropriate for children",
+        "Control hints match the actual on-screen button layout"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Game/ControlsIndicator.tsx",
+          "operation": "modify",
+          "description": "Detect touch device capability and conditionally render either keyboard control indicators (existing arrow key graphics) or touch control hints (text and icons for on-screen buttons), ensure the instructions match the TouchControls button layout, use child-friendly language, and maintain the same visual style as the existing keyboard indicators"
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Ensure game canvas properly scales and handles touch events on mobile",
+      "acceptanceCriteria": [
+        "Canvas fills available screen space without overflow",
+        "Touch events on canvas don't interfere with UI controls",
+        "Aspect ratio is maintained across different mobile screen sizes",
+        "No unintended zoom or scroll behavior during gameplay"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "operation": "modify",
+          "description": "Configure the Canvas component with responsive sizing that adapts to mobile viewports, prevent touch event propagation from the canvas that would interfere with TouchControls buttons, disable browser default touch behaviors like pinch-zoom and pull-to-refresh during gameplay, maintain aspect ratio across different screen sizes, and ensure the canvas container uses proper viewport units for mobile"
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add CSS rules to prevent unintended mobile browser behaviors during gameplay including disabling user-select, preventing touch callouts, disabling text size adjust, and preventing overscroll/bounce effects on the game canvas container"
+        }
+      ]
+    }
+  ]
+}
